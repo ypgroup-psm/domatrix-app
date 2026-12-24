@@ -1,6 +1,6 @@
 /* sw.js: keeps the app itself on the device, so it opens without internet. It never stores any data
    from the server; app.js does that. The build fills in the version and the file list. */
-const NAME = 'domatrix-app-36930773e9f8', FILES = ["app.css","app.js","config.js","figtree.woff2","icon-192.png","icon-512.png","icon-apple.png","icon-mask.png","index.html","manifest.webmanifest","outfit.woff2"];
+const NAME = 'domatrix-app-bc2474d34576', FILES = ["app.css","app.js","config.js","figtree.woff2","icon-192.png","icon-512.png","icon-apple.png","icon-mask.png","index.html","manifest.webmanifest","outfit.woff2"];
 self.addEventListener('install', e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(n => n.startsWith('domatrix-app-') && n !== NAME).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
