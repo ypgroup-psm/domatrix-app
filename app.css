@@ -103,6 +103,10 @@ header{padding:8px 16px}main{padding:16px 16px 100px}#toast{bottom:84px}.onlym{d
 @media(prefers-reduced-motion:reduce){.bob,#load::after{animation:none}#load::after{width:100%}}
 .face{border-radius:28%;object-fit:cover;background:var(--lil);overflow:hidden}
 .sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background-clip:padding-box}.sw[aria-pressed=true]{border:3px solid var(--ink);box-shadow:inset 0 0 0 3px #fff}
+.pi{display:inline-grid;place-items:center;border-radius:28%;flex:none}.pi svg{width:62%;height:62%;fill:#1a1a1a}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pi{border:1px solid var(--line);border-radius:16px;padding:8px 12px}#pi summary{display:flex;align-items:center;gap:12px;cursor:pointer}#pi summary .s{margin-left:auto;text-decoration:underline}#pi h3{font-size:14px;margin:12px 0 4px}#pi[open] summary{margin-bottom:10px}
+.pis{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}.gn .pi{display:inline-grid}@media(max-width:560px){.pis{grid-template-columns:repeat(5,1fr);gap:4px}}.pis button{height:48px;display:grid;place-items:center;border:2px solid transparent;border-radius:12px}.pis svg{width:100%;height:100%}.pis button:hover{background:var(--bg)}.pis [aria-pressed=true]{border-color:var(--ink);background:var(--lil)}
+#hits button{display:flex;align-items:center;gap:10px}.credit{margin-top:8px;text-align:center}.credit a{text-decoration:underline}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}.tile{display:grid;justify-items:center;gap:4px;padding:8px 4px;border:2px solid var(--line);border-radius:16px;font-size:13px;line-height:1.2;text-align:center}.tile[aria-pressed=true]{border-color:var(--ink);background:var(--lil)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);font-weight:600;font-size:15px}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
 #ph{width:min(240px,100%);aspect-ratio:1;border-radius:28%;margin:0 auto;touch-action:none;cursor:grab}
