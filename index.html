@@ -2,57 +2,38 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Domatrix</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FAF8F2">
 <meta name="apple-mobile-web-app-title" content="Domatrix">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-apple.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Outfit:wght@600&display=swap">
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 20px;background:#FAF8F2;color:#1A1A1A;font:400 17px/1.5 Figtree,system-ui,sans-serif}
-main{width:min(420px,100%);display:grid;gap:18px;text-align:center}
-.logo{width:96px;height:96px;margin:0 auto}
-h1{font:600 38px/1.1 Outfit,system-ui,sans-serif;margin:0}
-p{margin:0}
-.btn{display:block;width:100%;min-height:54px;padding:14px 18px;border:1px solid #1A1A1A;border-radius:16px;font:600 17px/1.4 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:#1A1A1A;color:#fff}
-.btn.lime{background:#E2FF38;color:#1A1A1A;border-color:#E2FF38}
-.btn:focus-visible{outline:3px solid #6A43D9;outline-offset:3px}
-section{background:#fff;border:1px solid #E8E2D3;border-radius:22px;padding:20px 22px;text-align:left}
-h2{font:600 20px/1.3 Outfit,system-ui,sans-serif;margin:0 0 8px}
-ol{margin:0;padding-left:22px}li{padding:3px 0}
-.s{font-size:15px;color:#5D584D}
-[hidden]{display:none!important}
-</style></head><body>
-<main>
-<img class="logo" src="icon-192.png" alt="YPG" width="96" height="96">
-<h1>Domatrix</h1>
-<p id="lead">Projects, tasks and meetings for YP Group.</p>
-<a class="btn" id="open" href="https://script.google.com/macros/s/AKfycbxgGTQO6lZswaxHg6NojsEKABOVXhP02076sTRe2EATwD2GiFDv5GnqCub4SZTj6c_u4A/exec">Open Domatrix</a>
-<button class="btn lime" id="install" type="button" hidden>Install on this device</button>
-<section id="how">
-<h2 id="t"></h2>
-<ol id="steps"></ol>
-</section>
-<p class="s">Only people the MD has added can get in. Sign in with the Google account you use for work.</p>
-</main>
-<script>
-const $ = i => document.getElementById(i), ua = navigator.userAgent;
-/* an iPad says it is a Mac, but a Mac has no touch screen */
-const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-const [title, steps] = ios
-  ? ['Add it to your iPad or iPhone', ['Open this page in Safari.', 'Tap the Share button.', 'Choose Add to Home Screen, then Add.']]
-  : /Android/.test(ua)
-    ? ['Add it to your tablet or phone', ['Open this page in Chrome.', 'Tap the three dots at the top right.', 'Choose Add to Home screen, then Install.']]
-    : ['Install it on your computer', ['Open this page in Chrome or Edge.', 'Click the install icon at the right end of the address bar.', 'Click Install.']];
-$('t').textContent = title;
-for (const s of steps) { const li = document.createElement('li'); li.textContent = s; $('steps').append(li); }
-let ask = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('install').hidden = false; $('how').hidden = true; });
-$('install').onclick = async () => { if (!ask) return; const e = ask; ask = null; $('install').hidden = true; $('how').hidden = false; await e.prompt(); };
-addEventListener('appinstalled', () => { $('install').hidden = $('how').hidden = true; $('lead').textContent = 'Domatrix is installed. You can open it from its icon.'; });
-/* started from the icon: go straight to the app. The button stays for when the person comes back here */
-if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) { $('how').hidden = true; $('lead').textContent = 'Opening your day…'; setTimeout(() => { $('lead').textContent = 'Tap the button to open it again.'; }, 4000); location.href = $('open').href; }
-</script>
+<link rel="stylesheet" href="app.css">
+</head><body>
+<div id="load"></div>
+<div id="cover"><div class="bob"><svg width="58" height="40" viewBox="0 0 58 40" role="img" aria-label="YPG"><rect width="58" height="40" rx="12" fill="#1A1A1A"/><g fill="none" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l5.500 8 5.500-8M14.500 20v9" stroke="#D499E8"/><path d="M26 29V12h4a5 5 0 0 1 0 10h-4" stroke="#E2FF38"/><path d="M50 15a6.500 8.500 0 1 0 0 11v-5h-4" stroke="#8DB4FF"/></g></svg></div><h1>Domatrix</h1><p>Opening your day…</p></div>
+<div id="app" hidden>
+<aside>
+ <div class="logo"><svg width="58" height="40" viewBox="0 0 58 40" role="img" aria-label="YPG"><rect width="58" height="40" rx="12" fill="#1A1A1A"/><g fill="none" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l5.500 8 5.500-8M14.500 20v9" stroke="#D499E8"/><path d="M26 29V12h4a5 5 0 0 1 0 10h-4" stroke="#E2FF38"/><path d="M50 15a6.500 8.500 0 1 0 0 11v-5h-4" stroke="#8DB4FF"/></g></svg><span id="brand">Domatrix</span></div>
+ <label class="f">Company<select id="co"></select></label>
+ <nav aria-label="Main" id="nav"></nav>
+ <div class="as" id="who"></div>
+</aside>
+<div id="wrap">
+<header>
+ <div class="find"><input id="q" type="search" placeholder="Search tasks and meetings" aria-label="Search tasks and meetings" autocomplete="off"><div id="hits"></div></div>
+ <div class="grow"></div>
+ <button class="btn" id="sy" data-a="status"></button>
+ <button class="btn gw" id="gc" data-a="go" data-id="settings"></button>
+ <button class="btn onlym" data-a="go" data-id="settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>
+ <button class="btn k" data-a="task" aria-label="New task">+ <span>Task</span></button>
+ <button class="btn k" data-a="book" aria-label="New meeting"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Meeting</span></button>
+</header>
+<main id="main"></main>
+</div></div>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
 </body></html>
